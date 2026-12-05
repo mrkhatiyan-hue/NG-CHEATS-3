@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NG CHEATS | Official Panel Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070b;
+      --surface: #0f1018;
+      --surface-alt: #0a0b10;
+      --red: #ff1e42;
+      --cyan: #00d2ff;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg); color: var(--text); }
+    .font-display { font-family: "Barlow Condensed", sans-serif; }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: rgba(7,7,11,0.95); backdrop-filter: blur(10px); }
+    .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-family: "Barlow Condensed", sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
+    .logo span { color: var(--red); }
+    nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: #d1d5db; }
+    nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 18px; border-radius: 8px; border: 0; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #e01638; }
+    .btn-cyan { background: var(--cyan); color: #07070b; }
+    .btn-discord { background: #5865F2; color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 48px 24px; }
+    .hero { border-bottom: 1px solid var(--border); padding: 56px 24px; text-align: left; max-width: 1280px; margin: 0 auto; }
+    .kicker { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .hero h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.05; font-weight: 800; max-width: 720px; }
+    .hero h1 span { color: var(--red); }
+    .hero p { margin-top: 14px; max-width: 600px; color: #d1d5db; line-height: 1.6; font-size: 15px; }
+    .pay-line { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--cyan); }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .section-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: 34px; font-weight: 800; }
+    .section-head h2 span { color: var(--cyan); }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .tab-btn { padding: 8px 14px; border-radius: 6px; border: 0; background: transparent; color: #d1d5db; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--red); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { border-color: rgba(0,210,255,0.5); }
+    .card-kicker { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .card-kicker strong { color: var(--cyan); }
+    .card h3 { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; margin-top: 8px; }
+    .card-tag { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .price-box { margin: 16px 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 8px; }
+    .price-box .val { font-size: 30px; font-weight: 700; color: var(--cyan); }
+    .price-box .dur { font-size: 12px; color: var(--muted); }
+    select, input, textarea { width: 100%; background: var(--bg); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .plan-list { list-style: none; margin: 14px 0 20px; }
+    .plan-list li button { width: 100%; display: flex; justify-content: space-between; padding: 7px 6px; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--muted); font-size: 12px; cursor: pointer; border-radius: 4px; }
+    .plan-list li button.active { background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; }
+    .plan-list li button.active span:last-child { color: var(--cyan); }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; border-top: 1px solid var(--border); padding-top: 48px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .box h2 { font-family: "Barlow Condensed", sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .box p.sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .row { display: flex; gap: 10px; }
+
+    .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid rgba(0,210,255,0.5); border-radius: 12px; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 24px; position: relative; }
+    .close-x { position: absolute; top: 14px; right: 16px; background: transparent; border: 0; color: var(--muted); font-size: 24px; cursor: pointer; }
+    .qr-box { border: 1px dashed rgba(255,30,66,0.7); background: #08090f; border-radius: 10px; padding: 14px; display: flex; gap: 16px; align-items: center; margin: 14px 0; }
+    .qr-frame { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: #16171b; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 6px; }
+    .app-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .app-btn { min-height: 38px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: #d1d5db; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .app-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,210,255,0.12); }
+
+    .dm-fab { position: fixed; right: 20px; bottom: 20px; z-index: 50; border: 1px solid rgba(0,210,255,0.6); background: var(--surface); color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .dm-drawer { position: fixed; right: 20px; bottom: 20px; z-index: 55; width: 350px; max-width: calc(100vw - 32px); height: 460px; background: var(--surface); border: 1px solid rgba(0,210,255,0.5); border-radius: 12px; display: none; flex-direction: column; overflow: hidden; }
+    .dm-drawer.open { display: flex; }
+    .dm-head { padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .dm-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 82%; padding: 9px 12px; border-radius: 10px; font-size: 12px; line-height: 1.45; word-break: break-word; }
+    .msg.client { align-self: flex-end; background: var(--red); color: #fff; }
+    .msg.admin { align-self: flex-start; background: #181a26; border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 16px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    @media (max-width: 680px) { nav { display: none; } .qr-box { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo" id="brandLink">NG <span>CHEATS</span></a>
+      <nav>
+        <a href="#panels">Panels</a>
+        <a href="#payment">Payment</a>
+        <a href="#lookup">Order Status</a>
+      </nav>
+      <a href="https://discord.gg/zrDg7DM4Z" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Discord Support</a>
+    </div>
+  </header>
+
+  <main id="storeView">
+    <section class="hero">
+      <div class="kicker">Official Panel Store · Private Builds · 24/7 Ticket Support</div>
+      <h1><span>NG CHEATS</span> Official Panel Store</h1>
+      <p>Private builds engineered for stability and anti-ban safety. Choose your plan, scan the QR code to pay, and track your order live.</p>
+      <div class="pay-line">Accepted UPI: GPay · PhonePe · Paytm</div>
+      <div class="hero-actions">
+        <a href="#panels" class="btn btn-red">Select Panel & Plan</a>
+        <a href="https://discord.gg/zrDg7DM4Z" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:#d1d5db;">Join Discord Support</a>
+      </div>
+    </section>
+
+    <section class="container" id="panels">
+      <div class="section-head">
+        <h2>Select Your <span>Panel & Plan</span></h2>
+        <div class="tabs" id="filterTabs">
+          <button type="button" class="tab-btn active" data-filter="all">All Panels</button>
+          <button type="button" class="tab-btn" data-filter="combat">Combat</button>
+          <button type="button" class="tab-btn" data-filter="performance">Performance</button>
+        </div>
+      </div>
+      <div class="grid" id="panelGrid"></div>
+
+      <div class="two-col" id="lookup" style="margin-top:56px;">
+        <div class="box">
+          <h2>Verify Your <span style="color:var(--cyan);">Order Status</span></h2>
+          <p class="sub">Enter your Order ID (e.g. NG-1001) or Discord username.</p>
+          <form id="lookupForm" class="row">
+            <input id="lookupInput" type="text" placeholder="Enter Order ID (NG-1001) or Discord" required />
+            <button type="submit" class="btn btn-cyan">Check Status</button>
+          </form>
+          <div id="lookupResult" style="margin-top:16px;font-size:13px;"></div>
+        </div>
+
+        <div class="box" id="payment">
+          <h2>QR Payment & <span style="color:var(--red);">Ticket Delivery</span></h2>
+          <p class="sub">1. Select your panel and plan · 2. Scan the checkout QR code · 3. Submit Name & Discord Username and claim here or on Discord.</p>
+          <div class="row" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" onclick="openDm()">Message Admin</button>
+            <a href="https://discord.gg/zrDg7DM4Z" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Open Discord Ticket</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="adminView" class="container" style="display:none;"></main>
+
+  <footer>© 2026 NG CHEATS Official Panel Store. All rights reserved.</footer>
+
+  <!-- Checkout Modal -->
+  <div class="modal-bg" id="checkoutModal">
+    <div class="modal">
+      <button type="button" class="close-x" onclick="closeCheckout()">&times;</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Client DM Widget -->
+  <button type="button" class="dm-fab" id="dmFab" onclick="openDm()">Message Admin</button>
+  <div class="dm-drawer" id="dmDrawer">
+    <div class="dm-head">
+      <strong class="font-display" style="font-size:18px;">Direct Message <span style="color:var(--cyan);">Admin</span></strong>
+      <button type="button" class="close-x" style="position:static;font-size:20px;" onclick="closeDm()">&times;</button>
+    </div>
+    <div id="dmBody" style="display:flex;flex-direction:column;flex:1;overflow:hidden;"></div>
+  </div>
+
+  <script>
+    const PANELS = [
+      { id: "aimkill", name: "NG CHEATS • AIM KILL PVT", category: "combat", label: "Combat Panel", featured: "Private Build", tagline: "Private build · 70 to 80 matches safe", plans: [{ l: "1 DAY", a: 99, p: "₹99" }, { l: "3 DAYS", a: 199, p: "₹199" }, { l: "7 DAYS", a: 349, p: "₹349" }, { l: "15 DAYS", a: 549, p: "₹549" }, { l: "30 DAYS", a: 799, p: "₹799" }, { l: "LIFE TIME", a: 1299, p: "₹1,299" }] },
+      { id: "silent", name: "SILENT AIM PANEL", category: "combat", label: "Combat Panel", tagline: "Legit & rage headshot · Anti-ban safe", plans: [{ l: "1 DAY", a: 49, p: "₹49" }, { l: "7 DAYS", a: 99, p: "₹99" }, { l: "15 DAYS", a: 149, p: "₹149" }, { l: "30 DAYS", a: 249, p: "₹249" }, { l: "60 DAYS", a: 399, p: "₹399" }, { l: "90 DAYS", a: 499, p: "₹499" }, { l: "LIFE TIME", a: 699, p: "₹699" }] },
+      { id: "fps", name: "NG CHEATS • FPS BOOSTER", category: "performance", label: "Performance", tagline: "Zero lag · More FPS · 100% safe", plans: [{ l: "1 DAY", a: 49, p: "₹49" }, { l: "7 DAYS", a: 149, p: "₹149" }, { l: "15 DAYS", a: 249, p: "₹249" }, { l: "30 DAYS", a: 399, p: "₹399" }, { l: "LIFE TIME", a: 699, p: "₹699" }] },
+      { id: "uid", name: "UID BYPASS", category: "bypass", label: "UID Bypass", tagline: "Emulator & account bypass", plans: [{ l: "1 DAY", a: 75, p: "₹75" }, { l: "10 DAYS", a: 750, p: "₹750" }, { l: "1 MONTH", a: 900, p: "₹900" }, { l: "LIFETIME", a: 2300, p: "₹2,300" }] }
+    ];
+    const selectedPlan = { aimkill: 0, silent: 0, fps: 0, uid: 0 };
+    let activeFilter = "all";
+    let adminUnlocked = false;
+    const K_ORDERS = "ng_orders_v1", K_QR = "ng_qr_v1", K_ADMIN = "ng_admin_hash_v1", K_DMS = "ng_dms_v1", K_CLIENT_DM = "ng_client_dm_id";
+    const load = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? def; } catch { return def; } };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function el(tag, props = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) {
+        if (k === "class") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k.startsWith("on")) node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v);
+      }
+      for (const c of children) if (c) node.append(c);
+      return node;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("panelGrid");
+      grid.innerHTML = "";
+      PANELS.filter(p => activeFilter === "all" || p.category === activeFilter).forEach(panel => {
+        const idx = selectedPlan[panel.id] || 0;
+        const plan = panel.plans[idx];
+        const card = el("article", { class: "card" + (panel.featured ? " featured" : "") });
+        const top = el("div", {}, [
+          el("div", { class: "card-kicker" }, [el("span", { text: panel.label }), panel.featured ? el("strong", { text: panel.featured }) : null]),
+          el("h3", { text: panel.name }),
+          el("div", { class: "card-tag", text: panel.tagline }),
+          el("div", { class: "price-box" }, [el("span", { class: "val mono", text: plan.p }), el("span", { class: "dur", text: "/ " + plan.l })])
+        ]);
+        const sel = el("select", { onChange: e => { selectedPlan[panel.id] = Number(e.target.value); renderCatalog(); } });
+        panel.plans.forEach((pl, i) => {
+          const opt = el("option", { value: String(i), text: pl.l + " — " + pl.p });
+          if (i === idx) opt.selected = true;
+          sel.append(opt);
+        });
+        top.append(sel);
+        const ul = el("ul", { class: "plan-list" });
+        panel.plans.forEach((pl, i) => {
+          const btn = el("button", { type: "button", class: i === idx ? "active" : "", onClick: () => { selectedPlan[panel.id] = i; renderCatalog(); } }, [
+            el("span", { text: pl.l }), el("span", { class: "mono", text: pl.p })
+          ]);
+          ul.append(el("li", {}, [btn]));
+        });
+        top.append(ul);
+        card.append(top, el("button", { type: "button", class: "btn btn-red", text: "Buy Now", onClick: () => openCheckout(panel.id) }));
+        grid.append(card);
+      });
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", e => {
+      if (!e.target.dataset.filter) return;
+      activeFilter = e.target.dataset.filter;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
+      renderCatalog();
+    });
+
+    function openCheckout(panelId) {
+      const panel = PANELS.find(p => p.id === panelId);
+      let idx = selectedPlan[panelId] || 0;
+      let app = "PhonePe";
+      const body = document.getElementById("checkoutBody");
+      const qrSrc = localStorage.getItem(K_QR) || "qr.png";
+      const drawForm = () => {
+        const plan = panel.plans[idx];
+        body.innerHTML = "";
+        body.append(el("h2", { class: "font-display", style: "font-size:24px;", text: panel.name }));
+        const qrImg = el("img", { src: qrSrc, alt: "Scan to pay with any UPI app" });
+        const qrBox = el("div", { class: "qr-box" }, [
+          el("div", { class: "qr-frame" }, [qrImg]),
+          el("div", {}, [
+            el("div", { class: "mono", style: "font-size:26px;font-weight:700;color:var(--cyan);", text: plan.p }),
+            el("div", { style: "font-size:12px;color:#d1d5db;margin-top:6px;", text: "Scan QR with PhonePe, GPay, or Paytm, then submit your Name & Discord below." })
+          ])
+        ]);
+        const form = el("form");
+        const sel = el("select", { onChange: e => { idx = Number(e.target.value); drawForm(); } });
+        panel.plans.forEach((pl, i) => { const o = el("option", { value: String(i), text: pl.l + " — " + pl.p }); if (i === idx) o.selected = true; sel.append(o); });
+        const nameIn = el("input", { type: "text", required: "true", placeholder: "Your Name / IGN" });
+        const discIn = el("input", { type: "text", required: "true", placeholder: "Discord Username" });
+        const appsWrap = el("div", { class: "app-pills" });
+        ["PhonePe", "GPay", "Paytm"].forEach(a => {
+          appsWrap.append(el("button", { type: "button", class: "app-btn" + (app === a ? " active" : ""), text: a, onClick: () => { app = a; drawForm(); } }));
+        });
+        form.append(
+          el("div", { class: "field" }, [el("label", { text: "Select Plan Duration" }), sel]),
+          el("div", { class: "field" }, [el("label", { text: "Your Name / IGN" }), nameIn]),
+          el("div", { class: "field" }, [el("label", { text: "Discord Username" }), discIn]),
+          el("div", { class: "field" }, [el("label", { text: "Payment App Used" }), appsWrap]),
+          el("button", { type: "submit", class: "btn btn-red", style: "width:100%;margin-top:6px;", text: "Confirm Order (" + plan.p + ")" })
+        );
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const orders = load(K_ORDERS, []);
+          const order = { id: "NG-" + (1001 + orders.length), panel: panel.name, plan: plan.l, price: plan.p, amount: plan.a, name: nameIn.value.trim(), discord: discIn.value.trim(), app, status: "Pending", key: "", time: new Date().toLocaleString() };
+          orders.unshift(order);
+          save(K_ORDERS, orders);
+          body.innerHTML = "";
+          body.append(
+            el("h2", { class: "font-display", style: "font-size:26px;color:#34d399;", text: "Order " + order.id + " Confirmed" }),
+            el("p", { style: "font-size:13px;color:#d1d5db;margin:10px 0 18px;", text: "Panel: " + order.panel + " (" + order.plan + ") · " + order.price + " via " + order.app }),
+            el("div", { class: "row" }, [
+              el("button", { type: "button", class: "btn btn-cyan", style: "flex:1;", text: "Message Admin", onClick: () => { closeCheckout(); openDm(); } }),
+              el("button", { type: "button", class: "btn btn-ghost", text: "Done", onClick: closeCheckout })
+            ])
+          );
+        });
+        body.append(qrBox, form);
+      };
+      drawForm();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+    function closeCheckout() { document.getElementById("checkoutModal").classList.remove("open"); }
+
+    document.getElementById("lookupForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const q = document.getElementById("lookupInput").value.trim().toUpperCase();
+      const out = document.getElementById("lookupResult");
+      const found = load(K_ORDERS, []).find(o => o.id.toUpperCase() === q || o.discord.toUpperCase() === q);
+      out.innerHTML = "";
+      if (!found) { out.append(el("span", { style: "color:#ff4d6a;", text: "No matching order found." })); return; }
+      out.append(el("div", { text: found.id + " · " + found.panel + " (" + found.plan + ") — Status: " + found.status + (found.key ? " · Key: " + found.key : "") }));
+    });
+
+    function openDm() { document.getElementById("dmDrawer").classList.add("open"); renderDm(); }
+    function closeDm() { document.getElementById("dmDrawer").classList.remove("open"); }
+    function renderDm() {
+      const box = document.getElementById("dmBody");
+      box.innerHTML = "";
+      const myId = localStorage.getItem(K_CLIENT_DM);
+      const dms = load(K_DMS, []);
+      const thread = dms.find(d => d.id === myId);
+      if (!thread) {
+        const f = el("form", { style: "padding:16px;display:flex;flex-direction:column;gap:10px;" });
+        const nIn = el("input", { type: "text", required: "true", placeholder: "Your Name / IGN" });
+        const oIn = el("input", { type: "text", placeholder: "Order ID (optional)" });
+        const mIn = el("textarea", { rows: "3", placeholder: "Write your message..." });
+        f.append(nIn, oIn, mIn, el("button", { type: "submit", class: "btn btn-red", text: "Start Direct Chat" }));
+        f.addEventListener("submit", e => {
+          e.preventDefault();
+          const id = "dm_" + Date.now();
+          const msgs = mIn.value.trim() ? [{ s: "client", t: mIn.value.trim() }] : [];
+          dms.unshift({ id, name: nIn.value.trim(), orderId: oIn.value.trim().toUpperCase(), msgs });
+          save(K_DMS, dms);
+          localStorage.setItem(K_CLIENT_DM, id);
+          renderDm();
+        });
+        box.append(f);
+        return;
+      }
+      const list = el("div", { class: "dm-msgs" });
+      thread.msgs.forEach(m => list.append(el("div", { class: "msg " + m.s, text: m.t })));
+      const comp = el("form", { class: "row", style: "padding:10px;border-top:1px solid var(--border);background:var(--surface-alt);" });
+      const inp = el("input", { type: "text", placeholder: "Type a message..." });
+      comp.append(inp, el("button", { type: "submit", class: "btn btn-cyan", text: "Send" }));
+      comp.addEventListener("submit", e => {
+        e.preventDefault();
+        if (!inp.value.trim()) return;
+        const all = load(K_DMS, []);
+        const t = all.find(d => d.id === myId);
+        t.msgs.push({ s: "client", t: inp.value.trim() });
+        save(K_DMS, all);
+        renderDm();
+      });
+      box.append(list, comp);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function renderRoute() {
+      const isAdmin = location.hash === "#admin";
+      document.getElementById("storeView").style.display = isAdmin ? "none" : "block";
+      document.getElementById("adminView").style.display = isAdmin ? "block" : "none";
+      document.getElementById("dmFab").style.display = isAdmin ? "none" : "inline-flex";
+      if (!isAdmin) return;
+      const root = document.getElementById("adminView");
+      root.innerHTML = "";
+      const savedHash = localStorage.getItem(K_ADMIN);
+      if (!adminUnlocked) {
+        const box = el("div", { class: "box", style: "max-width:420px;margin:40px auto;" });
+        const f = el("form", { style: "display:flex;flex-direction:column;gap:12px;" });
+        const p1 = el("input", { type: "password", required: "true", placeholder: savedHash ? "Enter Admin Password" : "Create Admin Password (min 6 chars)" });
+        box.append(el("h2", { text: savedHash ? "Private Admin Login" : "Set Private Admin Password" }), f);
+        f.append(p1, el("button", { type: "submit", class: "btn btn-red", text: savedHash ? "Unlock Admin" : "Save Password" }));
+        f.addEventListener("submit", async e => {
+          e.preventDefault();
+          const h = await sha256(p1.value);
+          if (!savedHash) { if (p1.value.length < 6) return; localStorage.setItem(K_ADMIN, h); adminUnlocked = true; renderRoute(); }
+          else if (h === savedHash) { adminUnlocked = true; renderRoute(); }
+        });
+        root.append(box);
+        return;
+      }
+      const orders = load(K_ORDERS, []);
+      const dms = load(K_DMS, []);
+      const qrInput = el("input", { type: "file", accept: "image/*" });
+      qrInput.addEventListener("change", e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => { localStorage.setItem(K_QR, String(r.result)); renderRoute(); };
+        r.readAsDataURL(file);
+      });
+      const tbl = el("table");
+      tbl.append(el("thead", {}, [el("tr", {}, ["Order", "Client", "Panel", "Amount", "Status", "Key"].map(h => el("th", { text: h })))]));
+      const tb = el("tbody");
+      orders.forEach((o, i) => {
+        const sel = el("select", { onChange: ev => { orders[i].status = ev.target.value; save(K_ORDERS, orders); renderRoute(); } });
+        ["Pending", "Verified", "Delivered", "Cancelled"].forEach(s => { const opt = el("option", { value: s, text: s }); if (o.status === s) opt.selected = true; sel.append(opt); });
+        const keyIn = el("input", { type: "text", value: o.key || "", placeholder: "Key...", onChange: ev => { orders[i].key = ev.target.value; orders[i].status = "Delivered"; save(K_ORDERS, orders); } });
+        tb.append(el("tr", {}, [el("td", { class: "mono", text: o.id }), el("td", { text: o.name + " (" + o.discord + ")" }), el("td", { text: o.panel + " - " + o.plan }), el("td", { class: "mono", text: o.price }), el("td", {}, [sel]), el("td", {}, [keyIn])]));
+      });
+      tbl.append(tb);
+      const dmSec = el("div", { class: "box", style: "margin-top:24px;" }, [el("h2", { text: "Client DMs (" + dms.length + ")" })]);
+      dms.forEach((d, idx) => {
+        const wrap = el("div", { style: "border-top:1px solid var(--border);padding:12px 0;" }, [el("strong", { text: d.name + (d.orderId ? " · " + d.orderId : "") })]);
+        d.msgs.forEach(m => wrap.append(el("div", { style: "font-size:12px;margin-top:4px;color:" + (m.s === "admin" ? "var(--cyan)" : "#e5e7eb"), text: (m.s === "admin" ? "Admin: " : "Client: ") + m.t })));
+        const rf = el("form", { class: "row", style: "margin-top:8px;" });
+        const ri = el("input", { type: "text", placeholder: "Reply to " + d.name + "..." });
+        rf.append(ri, el("button", { type: "submit", class: "btn btn-cyan", text: "Reply" }));
+        rf.addEventListener("submit", ev => { ev.preventDefault(); if (!ri.value.trim()) return; dms[idx].msgs.push({ s: "admin", t: ri.value.trim() }); save(K_DMS, dms); renderRoute(); });
+        wrap.append(rf);
+        dmSec.append(wrap);
+      });
+      root.append(
+        el("div", { class: "row", style: "justify-content:space-between;align-items:center;margin-bottom:20px;" }, [
+          el("h1", { class: "font-display", style: "font-size:32px;", text: "Private Admin Dashboard" }),
+          el("a", { href: "#", class: "btn btn-ghost", text: "Back to Store" })
+        ]),
+        el("div", { class: "box", style: "margin-bottom:20px;" }, [el("label", { text: "Upload Custom QR Scanner Image:", style: "display:block;font-size:12px;margin-bottom:8px;" }), qrInput]),
+        el("div", { class: "box" }, [el("h2", { text: "Orders (" + orders.length + ")" }), tbl]),
+        dmSec
+      );
+    }
+
+    window.addEventListener("hashchange", renderRoute);
+    renderCatalog();
+    renderRoute();
+  </script>
+</body>
+</html>
